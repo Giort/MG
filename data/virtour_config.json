@@ -119,7 +119,7 @@
       "name": "МГ, стр. 'Мой посёлок', раздел каталог, блок 'Парк Патриот, Харино'",
       "title_locator": "(//h4[contains(., 'Харино')])[1]",
       "btn_locator": "(//span[contains(., 'Виртуальный тур')])[8]",
-      "elem_xpath": "//div[(contains(@style, 'z-index: 187'))]",
+      "elem_xpath": "//div[(contains(@style, 'z-index: 186'))]",
       "remove_popups": true,
       "scroll": true
     },

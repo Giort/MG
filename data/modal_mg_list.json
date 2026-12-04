@@ -21,8 +21,8 @@
       "url_name": "главная",
       "url": "/",
       "btn_selector": "//*[@id='banner-promo']",
-      "modal_id": "promo-ecopolis",
-      "lgform": "callback_main_promo_ecopolis"
+      "modal_id": "#promo-modal1-3",
+      "lgform": "lg_promo_modal_newyear"
     },
     {
       "name": "'Описание поселка' - 'Экополис на Волге', карточка '1 гектар'",

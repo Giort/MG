@@ -203,7 +203,7 @@
       },
       {
         "name": "ссылка на модалку",
-        "xpath": "//*[(contains(@id, 'banner-promo')) and (contains (@uk-toggle, 'target: #promo-ecopolis'))]"
+        "xpath": "//*[(contains(@id, 'banner-promo')) and (contains (@uk-toggle, 'target: #promo-modal1-3'))]"
       },
       {
         "name": "счётчик",
@@ -211,7 +211,7 @@
       },
       {
         "name": "фоновое фото",
-        "xpath": "//*[@id='banner-promo']//*[(contains (@class, 'uk-visible@xl')) and (contains(@src, '/img/extended-banner/bg-ecopolis.jpg'))]"
+        "xpath": "//*[@id='banner-promo']//*[(contains (@class, 'uk-visible@xl')) and (contains(@src, '/img/extended-banner/ecopolis-winter-day-desktop.jpg?ver=winter-2'))]"
       }
     ]
   },

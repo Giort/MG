@@ -425,11 +425,31 @@
           "url": "https://vazuza3.lp.moigektar.ru"
         },
         {
+          "name": "раздел 'Отдых'",
+          "url": "https://vazuza3.lp.moigektar.ru/rest"
+        },
+        {
+          "name": "раздел 'Участок'",
+          "url": "https://vazuza3.lp.moigektar.ru/plot"
+        },
+        {
+          "name": "раздел 'Инвестиции'",
+          "url": "https://vazuza3.lp.moigektar.ru/invest"
+        },
+        {
+          "name": "раздел 'Производство'",
+          "url": "https://vazuza3.lp.moigektar.ru/production"
+        },
+        {
+          "name": "раздел 'База Усть-Вазуза'",
+          "url": "https://vazuza3.lp.moigektar.ru/fishing-village"
+        },
+        {
           "name": "едемнавазузу.рф",
           "url": "https://едемнавазузу.рф"
         }
       ],
-      "selector": "//h2[text()[contains(., 'Место для жизни и отдыха')]]",
+      "selector": "//a[text()[contains(., 'Оставить заявку')]]",
       "auth": "vazuza3_cred"
     },
     {
