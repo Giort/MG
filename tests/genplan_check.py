@@ -20,7 +20,7 @@ class GenplanChecker:
     """Класс для проверки загрузки генпланов на сайтах посёлков"""
 
     def __init__(self, projects_path='../data/project_list.json',
-                 genplan_config_path='../data/genplan_config_test.json'):
+                 genplan_config_path='../data/genplan_config.json'):
         self.driver = self._init_driver()
         self.actions = ActionChains(self.driver)
         self.creds_data = self._load_json('../data/data.json')

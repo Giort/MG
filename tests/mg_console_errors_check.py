@@ -480,9 +480,12 @@ class PageChecker:
                 return True, None
             else:
                 # Если элемент не видим, прокручиваем к нему
-                self.driver.execute_script("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});",
-                                           element)
-                time.sleep(0.5)
+                self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                # блоки с uk-scrollspy проявляются с задержкой (на /business-plans 6-я карточка — ~0.7 сек)
+                try:
+                    WebDriverWait(self.driver, 5).until(lambda d: element.is_displayed())
+                except TimeoutException:
+                    pass
 
                 if element.is_displayed():
                     logger.debug(f"     ОК: Элемент найден и стал видимым после прокрутки")
@@ -570,9 +573,12 @@ class PageChecker:
                     elements_ok, elements_error = True, None
                 else:
                     # Если элемент не видим, прокручиваем к нему
-                    self.driver.execute_script("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});",
-                                               element)
-                    time.sleep(0.5)
+                    self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+                    # блоки с uk-scrollspy проявляются с задержкой (на /business-plans 6-я карточка — ~0.7 сек)
+                    try:
+                        WebDriverWait(self.driver, 5).until(lambda d: element.is_displayed())
+                    except TimeoutException:
+                        pass
 
                     if element.is_displayed():
                         logger.debug(f"     ОК: Элемент найден и стал видимым после прокрутки")

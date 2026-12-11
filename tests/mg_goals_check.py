@@ -15,6 +15,7 @@ sw_options = {'disable_capture': False}
 import json
 from helpers.auth import auth_mg
 from helpers.popups import remove_popups
+from helpers.browser import unmask_headless
 
 
 # Засекаем время начала теста
@@ -52,6 +53,7 @@ def init_driver():
     driver = webdriver.Chrome(
         seleniumwire_options=sw_options,
         options=ch_options)
+    unmask_headless(driver)
     return driver
 
 print()
@@ -677,7 +679,10 @@ def check_news_button_goal(text, max_attempts=3):
             title = driver.find_element(By.XPATH, '(//*[text()[contains(., "Отзывы о проекте")]])[2]')
             actions.move_to_element(title).perform()
             actions.send_keys(Keys.PAGE_DOWN).send_keys(Keys.PAGE_DOWN).perform()
-            button = driver.find_element(By.XPATH, '//div/*[@href="/about/reviews"]')
+            button = driver.find_element(By.XPATH, '//*[contains(@class, "js-analytics-reviews-button")]')
+            # после PAGE_DOWN кнопка уезжает под липкий навбар и клик перехватывается — ставим её в центр экрана
+            driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", button)
+            time.sleep(1)
             button.click()
             time.sleep(5)
 

@@ -195,23 +195,19 @@
     ]
   },
   {
-    "name": "Баннер 'Экополис на Волге'",
+    "name": "Новогодний баннер (акция до 15.12)",
     "elements": [
       {
-        "name": "Заголовок 'Экополис на Волге'",
-        "xpath": "//*[@id='banner-promo']//*[contains(text(), 'Экополис на Волге')]"
+        "name": "Заголовок 'Легендарное новогоднее предложение'",
+        "xpath": "//*[@id='banner-promo']//div[contains(@class, 'uk-visible@s')]//*[contains(text(), 'Легендарное новогоднее предложение')]"
       },
       {
         "name": "ссылка на модалку",
-        "xpath": "//*[(contains(@id, 'banner-promo')) and (contains (@uk-toggle, 'target: #promo-modal1-3'))]"
-      },
-      {
-        "name": "счётчик",
-        "xpath": "//*[@id='banner-promo']//*[@class='w-special-counter']"
+        "xpath": "//a[@id='banner-promo' and @href='#promo-modal1-3']"
       },
       {
         "name": "фоновое фото",
-        "xpath": "//*[@id='banner-promo']//*[(contains (@class, 'uk-visible@xl')) and (contains(@src, '/img/extended-banner/ecopolis-winter-day-desktop.jpg?ver=winter-2'))]"
+        "xpath": "//*[@id='banner-promo']//img[contains(@class, 'uk-visible@xl') and contains(@src, '/img/ny/2026/special-bg-lg.jpg')]"
       }
     ]
   },
@@ -1024,7 +1020,7 @@
       },
       {
         "name": "Телефон горячей линии",
-        "xpath": "//div[@id='meeting']//h5[contains(., 'Телефоны')]/ancestor::div[1]//b[contains (text(), '8 (800) 301-76-20 — Телефон горячей линии')]"
+        "xpath": "//div[@id='meeting']//h5[contains(., 'Телефоны')]/ancestor::div[1]//b[contains(., 'Телефон горячей линии')]/a[@href='tel:88003017620']"
       },
       {
         "name": "Ссылка 'Обратный звонок'",

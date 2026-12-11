@@ -865,9 +865,9 @@
       "auth": false
     },
     {
-      "name": "Установка видеонаблюдения",
+      "name": "Установка шлагбаума",
       "url": "https://barrier.lp.moigektar.ru",
-      "selector": "//h1[text()[contains(.,'установка видеонаблюдения')]]",
+      "selector": "//h1[text()[contains(.,'установка шлагбаума')]]",
       "auth": false
     },
     {
