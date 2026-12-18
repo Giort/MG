@@ -94,8 +94,8 @@ class PageChecker:
         if config["skip_auth"]:
             self.driver.get(f'{self.mg_base_url}/catalogue-no-auth')
             time.sleep(6)
-        else:
-            auth_mg(self.driver, auth_url=config["auth_url"], creds=data[config["cred_key"]])
+        elif not auth_mg(self.driver, auth_url=config["auth_url"], creds=data[config["cred_key"]]):
+            raise RuntimeError('Проверка страниц остановлена: не удалось войти на Мой Гектар')
 
         results = {}
         skipped = []

@@ -1,6 +1,8 @@
 import time
 from seleniumwire import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.chrome.options import Options
 
 ch_options = Options()
@@ -488,38 +490,40 @@ def check_batch_card_button_goal(button_tests, max_attempts=3):
         driver = None
         try:
             driver = init_driver()
-            actions = ActionChains(driver)
 
             if not auth_mg(driver, auth_url=f"{MG_BASE_URL}/?__counters=1", creds=data[config["cred_key"]]):
-                if attempt < max_attempts - 1:
-                    time.sleep(5)
+                print(f" ERROR: Попытка {attempt + 1}: вход для проверки целей не выполнен")
                 continue
 
-            time.sleep(5)
+            wait = WebDriverWait(driver, 25, poll_frequency=0.25)
+            wait.until(
+                lambda browser: browser.execute_script(
+                    "return typeof window.ymMain?.reachGoal === 'function'"
+                ),
+                message='Яндекс Метрика не готова к отправке целей',
+            )
 
             for test in button_tests:
                 if results[test['place']]['success']:
                     continue
 
                 try:
-                    elem = driver.find_element(By.XPATH, test['loc'])
-                    actions.move_to_element(elem).perform()
-                    actions.send_keys(Keys.ARROW_DOWN).perform()
+                    locator = (By.XPATH, test['loc'])
+                    elem = wait.until(EC.element_to_be_clickable(locator))
+                    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", elem)
+                    # Проверяем только запросы, записанные после подготовки к этому клику.
+                    del driver.requests
                     elem.click()
-                    time.sleep(15)
-
-                    request_found = False
-                    for request in driver.requests:
-                        if test['goal'] in request.url:
-                            results[test['place']]['success'] = True
-                            results[test['place']]['attempts'] = attempt + 1
-                            request_found = True
-                            break
-
-                    if not request_found:
-                        results[test['place']]['attempts'] = attempt + 1
-
-                except Exception as e:
+                    wait.until(
+                        lambda browser: any(
+                            test['goal'] in request.url for request in browser.iter_requests()
+                        ),
+                        message=f"Не перехвачен запрос с целью {test['goal']}",
+                    )
+                    results[test['place']]['success'] = True
+                except Exception as error:
+                    print(f"     Попытка {attempt + 1}: {test['place']} — {str(error).splitlines()[0]}")
+                finally:
                     results[test['place']]['attempts'] = attempt + 1
 
             all_passed = all(result['success'] for result in results.values())
@@ -535,6 +539,10 @@ def check_batch_card_button_goal(button_tests, max_attempts=3):
 
             if attempt < max_attempts - 1 and not all(result['success'] for result in results.values()):
                 time.sleep(5)
+
+    if results and not any(result['attempts'] for result in results.values()):
+        print(" ERROR: Проверка целей на карточках не началась: подготовка сценария завершилась ошибкой")
+        return False
 
     all_success = True
     for test in button_tests:

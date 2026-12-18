@@ -368,7 +368,6 @@ class GenplanChecker:
                 print('ERROR: Не удалось авторизоваться на Мой Гектар')
                 return False
 
-            time.sleep(6)
             self.current_url = auth_url
             self.is_authenticated = True
             return True
@@ -466,23 +465,24 @@ class GenplanChecker:
         print(f"\n     Проверка доступности блока генплана на сайтах \n")
 
         # Авторизация на Мой Гектар (теперь требуется для доступа к генпланам)
-        self._authenticate_mg()
+        if self._authenticate_mg():
+            # Проверка каталога
+            if 'catalogue' in self.genplan_config:
+                self.check_catalogue_map(self.genplan_config['catalogue'])
+                time.sleep(1)
 
-        # Проверка каталога
-        if 'catalogue' in self.genplan_config:
-            self.check_catalogue_map(self.genplan_config['catalogue'])
-            time.sleep(1)
+            # Проверка страницы актива
+            if 'asset' in self.genplan_config:
+                self.check_asset_genplan(self.genplan_config['asset'])
+                time.sleep(1)
 
-        # Проверка страницы актива
-        if 'asset' in self.genplan_config:
-            self.check_asset_genplan(self.genplan_config['asset'])
-            time.sleep(1)
-
-        # Проверка генпланов на прочих страницах Мой Гектар
-        # (старого и/или нового типа, URL задаётся прямо в конфиге)
-        for genplan in self.genplan_config.get('moigektar_genplans', []):
-            self.check_moigektar_genplan(genplan)
-            time.sleep(1)
+            # Проверка генпланов на прочих страницах Мой Гектар
+            # (старого и/или нового типа, URL задаётся прямо в конфиге)
+            for genplan in self.genplan_config.get('moigektar_genplans', []):
+                self.check_moigektar_genplan(genplan)
+                time.sleep(1)
+        else:
+            self._record_result('Авторизация на Мой Гектар', False)
 
         # Проверка лендингов по конфигу генпланов
         for genplan in self.genplan_config.get('genplans', []):

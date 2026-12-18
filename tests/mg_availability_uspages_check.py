@@ -9,7 +9,6 @@ from selenium.webdriver.support import expected_conditions as EC
 import time
 import json
 from helpers.auth import auth_mg
-from helpers.popups import remove_popups
 
 # Засекаем время начала теста
 start_time = time.time()
@@ -255,12 +254,8 @@ class PageChecker:
             time.sleep(6)
 
         if state_config.get('need_auth'):
-            self.driver.get(f"{self.mg_base_url}/")
-            time.sleep(2)
-            remove_popups(self.driver)
             if not auth_mg(self.driver, auth_url=config["auth_url"], creds=data[config["cred_key"]]):
                 return {}
-            time.sleep(6)
 
         # Получаем страницы для этого состояния
         pages = self._get_pages_for_state(state)

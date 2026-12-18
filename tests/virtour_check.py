@@ -182,7 +182,6 @@ class VirtourChecker:
                 print('ERROR: Не удалось авторизоваться на Мой Гектар')
                 return False
 
-            time.sleep(6)
             self.current_url = auth_url
             self.is_authenticated = True
             return True
@@ -359,27 +358,28 @@ class VirtourChecker:
         print(f"\n     Проверка доступности виртуальных туров на сайтах \n")
 
         # Авторизация на Мой Гектар (требуется для доступа к турам на МГ)
-        self._authenticate_mg()
+        if self._authenticate_mg():
+            # Проверка тура на странице актива
+            if 'asset_tour' in self.virtour_config:
+                # Для asset_tour тоже нужно получить project_name
+                asset_config = self.virtour_config['asset_tour']
+                project_name = asset_config.get('project_name')
+                if project_name:
+                    auth, credentials_key = self._get_auth_from_project_list(project_name)
+                    # Временно подменяем параметры в конфиге
+                    asset_config['auth'] = auth
+                    asset_config['credentials_key'] = credentials_key
+                self.check_tour(asset_config)
+                time.sleep(1)
 
-        # Проверка тура на странице актива
-        if 'asset_tour' in self.virtour_config:
-            # Для asset_tour тоже нужно получить project_name
-            asset_config = self.virtour_config['asset_tour']
-            project_name = asset_config.get('project_name')
-            if project_name:
-                auth, credentials_key = self._get_auth_from_project_list(project_name)
-                # Временно подменяем параметры в конфиге
-                asset_config['auth'] = auth
-                asset_config['credentials_key'] = credentials_key
-            self.check_tour(asset_config)
-            time.sleep(1)
-
-        # Проверка туров на прочих страницах Мой Гектар
-        # (url задаётся прямо в конфиге, без резолва через project_list.json,
-        # авторизация на МГ уже выполнена глобально через _authenticate_mg)
-        for tour in self.virtour_config.get('moigektar_tours', []):
-            self.check_tour(tour)
-            time.sleep(1)
+            # Проверка туров на прочих страницах Мой Гектар
+            # (url задаётся прямо в конфиге, без резолва через project_list.json,
+            # авторизация на МГ уже выполнена глобально через _authenticate_mg)
+            for tour in self.virtour_config.get('moigektar_tours', []):
+                self.check_tour(tour)
+                time.sleep(1)
+        else:
+            self._record_result('Авторизация на Мой Гектар', False)
 
         # Проверка туров на лендингах по конфигу
         for tour in self.virtour_config.get('tours', []):

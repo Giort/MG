@@ -10,13 +10,8 @@ driver = webdriver.Chrome(service = Service(ChromeDriverManager().install()), op
 ch_options.page_load_strategy = 'eager'
 from selenium.webdriver.support.ui import WebDriverWait as wait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
-actions = ActionChains(driver)
 from selenium.webdriver.common.by import By
-from selenium.common.exceptions import NoSuchElementException
 from selenium.common.exceptions import TimeoutException
-from selenium.common.exceptions import ElementNotVisibleException
-from selenium.webdriver.common.keys import Keys
 import time
 import json
 from helpers.auth import auth_mg
@@ -56,40 +51,37 @@ BASE_URL = config["base_url"]
 
 print(f"\n     Проверка генерации КП на домене {BASE_URL} | [{ENV.upper()}]\n")
 
-# логин
-auth_mg(driver, auth_url=config["auth_url"], creds=data[config["cred_key"]])
+try:
+    if not auth_mg(driver, auth_url=config["auth_url"], creds=data[config["cred_key"]]):
+        print(' ERROR: Проверка КП остановлена: не удалось войти на Мой Гектар')
+        raise SystemExit(1)
 
-# сделать выборку по не самым популярным фильтрам (чтобы не было КП из кеша), нажать на кнопку "пдф",
-# на странице КП дождаться отображения иконки "Смотреть КП"
-driver.get(f"{BASE_URL}/catalogue?sortId=price")
-time.sleep(2)
-remove_popups(driver)
-time.sleep(2)
-actions.send_keys(Keys.PAGE_DOWN).send_keys(Keys.ARROW_DOWN).send_keys(Keys.ARROW_DOWN).send_keys(Keys.ARROW_DOWN).perform()
-time.sleep(2)
-btn = driver.find_element(by=By.XPATH, value='(//*[(contains(@class, "js-card-special-icon-click-download"))])[2]')
-btn.click()
-window_after = driver.window_handles[1]
-driver.switch_to.window(window_after)
+    # Все необходимые элементы далее проверяются через явные ожидания.
+    driver.implicitly_wait(0)
+    driver.get(f"{BASE_URL}/catalogue?sortId=price")
+    remove_popups(driver)
 
-count_kp = 1
-while count_kp < 21:
-    try:
-        kp = driver.current_url
-        look_btn = wait(driver,60).until(EC.visibility_of_element_located((By.XPATH, '//*[@title="Посмотреть"]')))
-        if look_btn:
-            print('     OK: КП сгенерировано. Попытка номер ' + str(count_kp))
+    download = (By.XPATH, '(//*[contains(@class, "js-card-special-icon-click-download")])[2]')
+    button = wait(driver, 15).until(EC.element_to_be_clickable(download))
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", button)
+    opened = set(driver.window_handles)
+    button.click()
+    new_window = wait(driver, 15).until(lambda browser: set(browser.window_handles) - opened)
+    driver.switch_to.window(next(iter(new_window)))
+
+    look = (By.XPATH, '//*[@title="Посмотреть"]')
+    for attempt in range(1, 21):
+        try:
+            wait(driver, 60).until(EC.visibility_of_element_located(look))
+            print(f'     OK: КП сгенерировано. Попытка номер {attempt}')
             break
-    except:
-        count_kp += 1
-        if count_kp == 21:
-            print('ERROR: на странице генерации КП нет кнопки "Посмотреть"')
-            break
-        else:
+        except TimeoutException:
+            if attempt == 20:
+                print(' ERROR: На странице генерации КП нет кнопки «Посмотреть»')
+                raise SystemExit(1)
             driver.refresh()
-
-time.sleep(3)
-driver.quit()
+finally:
+    driver.quit()
 
 
 # Вычисляем и выводим время выполнения теста
