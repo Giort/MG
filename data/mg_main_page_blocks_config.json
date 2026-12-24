@@ -1,5 +1,22 @@
 [
   {
+    "name": "Баннер НГ - 0-й экран",
+    "elements": [
+      {
+        "name": "Заголовок 'Легендарное новогоднее предложение'",
+        "xpath": "//*[@id='w8']//div[contains(@class, 'uk-visible@s')]//*[contains(text(), 'Легендарное новогоднее предложение')]"
+      },
+      {
+        "name": "ссылка на модалку",
+        "xpath": "//*[@id='w8' and @href='#promo-modal1-3']"
+      },
+      {
+        "name": "фоновое фото",
+        "xpath": "//*[@id='w8']//img[contains(@class, 'uk-visible@xl') and contains(@src, '/dist/action-banner/new-year/images/top-bg.jpg?ver=20261208')]"
+      }
+    ]
+  },
+  {
     "name": "Хедер",
     "skip_order_check": true,
     "elements": [
@@ -195,7 +212,7 @@
     ]
   },
   {
-    "name": "Новогодний баннер (акция до 15.12)",
+    "name": "Баннер НГ большой",
     "elements": [
       {
         "name": "Заголовок 'Легендарное новогоднее предложение'",
@@ -207,7 +224,7 @@
       },
       {
         "name": "фоновое фото",
-        "xpath": "//*[@id='banner-promo']//img[contains(@class, 'uk-visible@xl') and contains(@src, '/img/ny/2026/special-bg-lg.jpg')]"
+        "xpath": "//*[@id='banner-promo']//img[contains(@class, 'uk-visible@xl') and contains(@src, '/dist/action-banner/new-year/images/special-bg-lg.jpg?ver=20261208')]"
       }
     ]
   },
@@ -269,16 +286,16 @@
         "xpath": "(//h2[text()[contains(.,'Описание поселка')]]/ancestor::div[1]//*[contains(@class, 'uk-text-default')]//p[contains(text(), 'Мы расширяем границы')])[1]"
       },
       {
-        "name": "1-е фото слайдера фото",
-        "xpath": "//h2[text()[contains(.,'Описание поселка')]]/ancestor::div[1]//*[contains(@class, 'w-project-villages__card')]//ul/li/img[@src='/img/project-overview-gallery/syn-104-full/7.jpg?ver=2']"
+        "name": "Постер видео слайдера фото",
+        "xpath": "//h2[text()[contains(.,'Описание поселка')]]/ancestor::div[1]//*[contains(@class, 'w-project-villages__card')]//*[@poster='/img/project-overview-gallery/syn-104-full/video-preview.jpg?ver=2']"
       },
       {
-        "name": "Слайдер фото: есть не меньше 6 фото",
-        "xpath": "(//h2[text()[contains(.,'Описание поселка')]]/ancestor::div[1]//*[contains(@class, 'w-project-villages__card')]//ul/li/img)[6]"
+        "name": "Видео слайдера фото",
+        "xpath": "//h2[text()[contains(.,'Описание поселка')]]/ancestor::div[1]//*[contains(@class, 'w-project-villages__card')]//li/div[@uk-lightbox]//a[@href='https://runtime.video.cloud.yandex.net/player/video/vplvmpkx3hd5p3ebzwbh?autoplay=0&mute=0']"
       },
       {
         "name": "Кнопка вызова виртура",
-        "xpath": "//h2[text()[contains(.,'Описание поселка')]]/ancestor::div[1]//*[contains(@class, 'w-project-villages__card')]//*[contains(@class, 'uk-slider')]//a[contains(@href, 'https://cdn.vt.bigland.ru/779f0d06-149c-489c-a96d-801cd592a533') and contains(@class, 'w-project-villages__tour-btn')]"
+        "xpath": "//h2[text()[contains(.,'Описание поселка')]]/ancestor::div[1]//*[contains(@class, 'w-project-villages__card')]//*[contains(@class, 'uk-slider')]//a[contains(@href, 'https://storage.vt.bigland.ru/7284deb9-a7c1-45ed-a8d9-7b87599abbc9/') and contains(@class, 'w-project-villages__tour-btn')]"
       },
       {
         "name": "'Категории участков' - заголовок",
@@ -357,6 +374,23 @@
       {
         "name": "Количество карточек - 4",
         "xpath": "(//h2[contains (text(), 'Лучшие участки у воды')]/ancestor::div[@id='catalogueSpecial11']//div[contains(@class, 'w-card-special-img')]/img)[4]"
+      }
+    ]
+  },
+  {
+    "name": "Баннер НГ третий",
+    "elements": [
+      {
+        "name": "Заголовок 'Легендарное новогоднее предложение'",
+        "xpath": "//*[@id='w4']//div[contains(@class, 'uk-visible@s')]//*[contains(text(), 'Легендарное новогоднее предложение')]"
+      },
+      {
+        "name": "ссылка на модалку",
+        "xpath": "//a[@id='w4' and @href='#promo-modal1-3']"
+      },
+      {
+        "name": "фоновое фото",
+        "xpath": "//*[@id='w4']//img[contains(@class, 'uk-visible@xl') and contains(@src, '/dist/action-banner/new-year/images/top-bg.jpg?ver=20261208')]"
       }
     ]
   },
@@ -667,6 +701,10 @@
       {
         "name": "Заголовок",
         "xpath": "//h2[contains(text(), 'Отзывы о проекте')]"
+      },
+      {
+        "name": "Виджет Яндекса",
+        "xpath": "//*[@class='reviews-v2']//a[@href='https://yandex.ru/maps/org/36705983328/reviews/']"
       },
       {
         "name": "Фото 1-й карточки",

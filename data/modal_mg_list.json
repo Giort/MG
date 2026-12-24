@@ -1,6 +1,14 @@
 {
   "modals": [
     {
+      "name": "Модалка акции НГ на 0-м баннере",
+      "url_name": "главная",
+      "url": "/",
+      "btn_selector": "//a[@id='w8']",
+      "modal_id": "promo-modal1-3",
+      "lgform": "lg_promo_modal_newyear"
+    },
+    {
       "name": "Модалка авторизации в хедере",
       "url_name": "главная",
       "url": "/",
@@ -17,7 +25,7 @@
       "lgform": "callback_main"
     },
     {
-      "name": "Новогодний баннер (акция до 15.12)",
+      "name": "Большой НГ баннер после 'Территория для ваших идей'",
       "url_name": "главная",
       "url": "/",
       "btn_selector": "//*[@id='banner-promo']",
@@ -47,6 +55,14 @@
       "btn_selector": "(//h2[contains(., 'Описание поселка')]/ancestor::div[1]//*[contains(@class, 'w-project-villages__category-body')]/a)[3]",
       "modal_id": "syn-104-4ha-farm-form",
       "lgform": "mg_ecopolis_category"
+    },
+    {
+      "name": "Модалка акции НГ после 'Лучшие участки у воды'",
+      "url_name": "главная",
+      "url": "/",
+      "btn_selector": "//a[@id='w4']",
+      "modal_id": "promo-modal1-3",
+      "lgform": "lg_promo_modal_newyear"
     },
     {
       "name": "'Реализуйте продукцию...', 1-я карточка",

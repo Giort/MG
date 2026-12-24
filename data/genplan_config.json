@@ -88,7 +88,7 @@
       "title_xpath": "//h5[contains(., 'Генеральный план «Экополис на Волге», Сновидово')]",
       "poster_click": true,
       "poster_xpath": "//h5[contains(., 'Генеральный план «Экополис на Волге», Сновидово')]/following-sibling::div[1]//h2",
-      "check_xpath": "//h5[contains(., 'Генеральный план «Экополис на Волге», Сновидово')]/ancestor::div[1]//div[@id='w1-map']//button[@class='ol-zoom-in']"
+      "check_xpath": "//h5[contains(., 'Генеральный план «Экополис на Волге», Сновидово')]/ancestor::div[1]//div[@id='w2-map']//button[@class='ol-zoom-in']"
     },
     {
       "url": "https://moigektar.ru/ecopolis",
@@ -97,7 +97,7 @@
       "title_xpath": "//h5[contains(., 'Генеральный план «Экополис на Волге», Курьково')]",
       "poster_click": true,
       "poster_xpath": "//h5[contains(., 'Генеральный план «Экополис на Волге», Курьково')]/following-sibling::div[1]//h2",
-      "check_xpath": "//h5[contains(., 'Генеральный план «Экополис на Волге», Курьково')]/ancestor::div[1]//div[@id='w2-map']//button[@class='ol-zoom-in']"
+      "check_xpath": "//h5[contains(., 'Генеральный план «Экополис на Волге», Курьково')]/ancestor::div[1]//div[@id='w3-map']//button[@class='ol-zoom-in']"
     },
     {
       "url": "https://moigektar.ru/bigland/catalogue",

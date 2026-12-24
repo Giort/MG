@@ -19,7 +19,7 @@
       "name": "МГ, главная, блок 'Экополис на Волге'",
       "title_locator": "(//h4[contains(., '«Экополис на Волге»')])[1]",
       "btn_locator": "//span[contains(., 'Виртуальный тур')]",
-      "elem_xpath": "//div[(contains(@style, 'z-index: 242'))]",
+      "elem_xpath": "//div[(contains(@style, 'z-index: 126'))]",
       "remove_popups": true,
       "scroll": true
     },
@@ -28,7 +28,7 @@
       "name": "МГ, каталог посёлков, блок 'Экополис на Волге'",
       "title_locator": "(//h4[contains(., '«Экополис на Волге»')])[1]",
       "btn_locator": "(//span[contains(., 'Виртуальный тур')])[1]",
-      "elem_xpath": "//div[(contains(@style, 'z-index: 242'))]",
+      "elem_xpath": "//div[(contains(@style, 'z-index: 126'))]",
       "remove_popups": true,
       "scroll": true
     },
@@ -56,7 +56,7 @@
       "name": "МГ, стр. 'Мой посёлок', раздел каталог, блок 'Экополис на Волге'",
       "title_locator": "(//h4[contains(., '«Экополис на Волге»')])[1]",
       "btn_locator": "(//span[contains(., 'Виртуальный тур')])[1]",
-      "elem_xpath": "//div[(contains(@style, 'z-index: 242'))]",
+      "elem_xpath": "//div[(contains(@style, 'z-index: 126'))]",
       "remove_popups": true,
       "scroll": true
     },
@@ -146,7 +146,7 @@
       "name": "МГ, стр. Экополиса, блок 'Экополис на Волге'",
       "title_locator": "(//h4[contains(., '«Экополис на Волге»')])[1]",
       "btn_locator": "//span[contains(., 'Виртуальный тур')]",
-      "elem_xpath": "//div[(contains(@style, 'z-index: 242'))]",
+      "elem_xpath": "//div[(contains(@style, 'z-index: 126'))]",
       "remove_popups": true,
       "scroll": true
     },
